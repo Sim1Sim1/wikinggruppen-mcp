@@ -41,7 +41,7 @@ Learned by using the API against a live shop (Nov 2026, docs version 8.4.0; 11.0
 
 No specification table, no unit (`Enhet`), no product documents, no list price, no delivery time / back-order dates, no energy class, no main category, no article delete, no category delete. Those fields exist only in the CSV/Excel import. Images: `ProductImage.create` takes base64 plus `productId`, not a URL, and `ProductImage.delete` with only `productId` removes all images of the product.
 
-`emptyStockText_{languageCode}` is in the docs for `Article.set` and is returned by `Article.get`, but writing it crashes the API: HTTP 503 with the shop's HTML error page ("Ett fel uppstod!"), even for a short text like "Lagervara", while a write of another field to the same article in the same minute worked (tested 2026-12-18). Same with `isBackOrder` already true, and with both fields in one call. Nothing is written. Use the import column `Empty stock text` instead, or ask Wikinggruppen to fix it.
+`emptyStockText_{languageCode}` is in the docs for `Article.set` and is returned by `Article.get`, but writing it crashes the API: HTTP 503 with the shop's HTML error page ("Ett fel uppstod!"), even for a short text like "Lagervara", while a write of another field to the same article in the same minute worked (tested 2026-12-18). Same with `isBackOrder` already true, with a price set, and with both fields in one call. Nothing is written. `emptyStockText: {"sv": ...}` answers OK but is ignored (unknown keys are silently dropped). Use the import column `Empty stock text` instead, or ask Wikinggruppen to fix it.
 
 ### Categories on an article (tested live 2026-11-23 on a hidden test article)
 
